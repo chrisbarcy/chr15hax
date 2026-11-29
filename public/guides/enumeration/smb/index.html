@@ -32,7 +32,7 @@
 	<meta itemprop="description" content="SMB Share Enumeration No username smbclient -N -L //{ip} copy The -N flag here suppresses the login prompt.">
 	<meta itemprop="datePublished" content="2026-11-13T08:03:27-08:00">
 	<meta itemprop="dateModified" content="2026-11-13T08:03:27-08:00">
-	<meta itemprop="wordCount" content="143">
+	<meta itemprop="wordCount" content="162">
 
 <title>SMB • chr15hax</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -572,6 +572,7 @@
 </div>
 <p>Uploads the selected file if perms are correct.</p>
 <h2 id="using-smbmap">Using SMBMap<a class="anchor" href="#using-smbmap" aria-label="Link"></a></h2>
+<h3 id="without-creds">Without creds<a class="anchor" href="#without-creds" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -608,7 +609,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbmap -H <span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span> -u <span style="color:#a3be8c">&#39;guest&#39;</span> -p <span style="color:#a3be8c">&#39;&#39;</span> -R</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbmap -H <span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span> -u <span style="color:#a3be8c">&#39;guest&#39;</span> -p <span style="color:#a3be8c">&#39;&#39;</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -624,7 +625,60 @@
     "
   >copy</button>
 </div>
-<p><code>-H</code> here is the host flag (right before IP) and <code>-R</code> is the recursive flag, meaning directories will be outputted recursively.</p>
+<p><code>-H</code> here is the host flag (right before IP)</p>
+<h3 id="with-creds">With creds<a class="anchor" href="#with-creds" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbmap -H <span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span> -u <span style="color:#a3be8c">&#39;user&#39;</span> -p <span style="color:#a3be8c">&#39;&#39;</span></span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
 <h2 id="using-enum4linux-ng">Using enum4linux-ng<a class="anchor" href="#using-enum4linux-ng" aria-label="Link"></a></h2>
 <h3 id="basic-scan">Basic Scan<a class="anchor" href="#basic-scan" aria-label="Link"></a></h3>
 <style>
@@ -734,6 +788,7 @@
     "
   >copy</button>
 </div>
+<p>rpcclient can also be used for much more granular data, like seeing user logon windows. Check the docs: <code>man rpcclient</code></p>
 <h2 id="extra-info">Extra info<a class="anchor" href="#extra-info" aria-label="Link"></a></h2>
 <ul>
 <li></li>
@@ -815,7 +870,12 @@
         <li><a href="#upload-file">Upload file</a></li>
       </ul>
     </li>
-    <li><a href="#using-smbmap">Using SMBMap</a></li>
+    <li><a href="#using-smbmap">Using SMBMap</a>
+      <ul>
+        <li><a href="#without-creds">Without creds</a></li>
+        <li><a href="#with-creds">With creds</a></li>
+      </ul>
+    </li>
     <li><a href="#using-enum4linux-ng">Using enum4linux-ng</a>
       <ul>
         <li><a href="#basic-scan">Basic Scan</a></li>

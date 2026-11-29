@@ -53,11 +53,19 @@ Uploads the selected file if perms are correct.
 
 ## Using SMBMap
 
+### Without creds
+
 ```bash
-smbmap -H {ip} -u 'guest' -p '' -R
+smbmap -H {ip} -u 'guest' -p ''
 ```
 
-`-H` here is the host flag (right before IP) and `-R` is the recursive flag, meaning directories will be outputted recursively.
+`-H` here is the host flag (right before IP)
+
+### With creds
+
+```bash
+smbmap -H {ip} -u 'user' -p ''
+```
 
 ## Using enum4linux-ng
 
@@ -76,6 +84,8 @@ enum4linux-ng -A {ip}
 ```bash
 rpcclient -U "" $TARGET
 ```
+
+rpcclient can also be used for much more granular data, like seeing user logon windows. Check the docs: `man rpcclient`
 
 ## Extra info
 - 
