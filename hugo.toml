@@ -1,10 +1,14 @@
 baseURL = 'https://github.io/'
 locale = 'en-us'
 title = 'chr15hax'
-theme = "shibui"
+theme = "hugo-book"
 
 [params.author]
   name = "Chris"
+
+[params]
+  BookSection = 'guides'
+  BookTheme = 'ayu-auto'
 
 [menu]
   [[menu.main]]
