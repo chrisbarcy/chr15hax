@@ -2,6 +2,7 @@
 date: '2026-11-13T08:03:27-08:00'
 draft: false
 title: 'Nmap'
+weight: 1
 ---
 
 # Nmap
@@ -56,9 +57,3 @@ For all file formats:
 - The ```-sU``` flag can be used to perform UDP scans
 
 ---
-
-### Found Nothing
-If all standard TCP ports look locked down or empty:
-- [ ] Verify the full `-p-` TCP scan finished completely
-- [ ] Check the UDP scan output (`nmap-udp.txt`)
-- [ ] Check for virtual host routing on HTTP (`ffuf` Host header fuzzing) -> [Scenario: Stuck on Initial Foothold](scenarios/no-foothold.md)

@@ -9,17 +9,14 @@ theme = "hugo-book"
 [params]
   BookSection = 'guides'
   BookTheme = 'ayu-auto'
-
+  BookPageLinks = false
+  
 [menu]
   [[menu.main]]
     name = "Guides"
     url = "/guides/"
     weight = 1
-  [[menu.main]]
-    name = "About"
-    url = "/about/"
-    weight = 2
-
+    
 [markup]
   [markup.highlight]
     style = "nordic"

@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/guides/enumeration/nmap/</loc>
+    <lastmod>2026-11-13T08:03:27-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/guides/enumeration/ftp/</loc>
+    <lastmod>2026-11-13T08:03:27-08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/guides/enumeration/smb/</loc>
+    <lastmod>2026-11-13T08:03:27-08:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/</loc>
     <lastmod>2026-11-13T08:03:27-08:00</lastmod>
   </url><url>
@@ -11,10 +20,11 @@
     <loc>http://localhost:1313/guides/</loc>
     <lastmod>2026-11-13T08:03:27-08:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/guides/enumeration/nmap/</loc>
-    <lastmod>2026-11-13T08:03:27-08:00</lastmod>
+    <loc>http://localhost:1313/guides/access-attacks/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/guides/privilege-escalation/</loc>
   </url><url>
     <loc>http://localhost:1313/tags/</loc>
   </url>
