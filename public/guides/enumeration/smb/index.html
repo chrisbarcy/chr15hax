@@ -32,7 +32,7 @@
 	<meta itemprop="description" content="SMB Share Enumeration No username smbclient -N -L //{ip} copy The -N flag here suppresses the login prompt.">
 	<meta itemprop="datePublished" content="2026-11-13T08:03:27-08:00">
 	<meta itemprop="dateModified" content="2026-11-13T08:03:27-08:00">
-	<meta itemprop="wordCount" content="147">
+	<meta itemprop="wordCount" content="143">
 
 <title>SMB • chr15hax</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -301,7 +301,7 @@
   >copy</button>
 </div>
 <p>The <code>-N</code> flag here suppresses the login prompt.</p>
-<h4 id="simple-port-scan-top-1000-one-target">Simple port scan (top 1000), one target:<a class="anchor" href="#simple-port-scan-top-1000-one-target" aria-label="Link"></a></h4>
+<h3 id="with-username">With username<a class="anchor" href="#with-username" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -338,7 +338,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nmap -sC -sV $TARGET</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbclient -U <span style="color:#a3be8c">&#39;username&#39;</span> -L //<span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -354,8 +354,8 @@
     "
   >copy</button>
 </div>
-<h4 id="full-port-scan-one-target">Full port scan, one target:<a class="anchor" href="#full-port-scan-one-target" aria-label="Link"></a></h4>
-<p>Find all open ports</p>
+<h2 id="connect-to-share">Connect to Share<a class="anchor" href="#connect-to-share" aria-label="Link"></a></h2>
+<h3 id="no-username-1">No username<a class="anchor" href="#no-username-1" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -392,7 +392,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nmap -p- --min-rate <span style="color:#b48ead">2000</span> $TARGET</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbclient -N -L //<span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span>/<span style="color:#5e81ac">{</span>share<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -408,7 +408,8 @@
     "
   >copy</button>
 </div>
-<p>Then, service scan just the open ports:</p>
+<p>The <code>-N</code> flag here suppresses the login prompt.</p>
+<h3 id="with-username-1">With username<a class="anchor" href="#with-username-1" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -445,7 +446,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nmap -sC -sV -p &lt;port1&gt;,&lt;port2&gt;,&lt;etc&gt; $TARGET</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbclient -U <span style="color:#a3be8c">&#39;username&#39;</span> -L //<span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span>/<span style="color:#5e81ac">{</span>share<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -461,9 +462,8 @@
     "
   >copy</button>
 </div>
-<h3 id="nmap-multiple-targets">Nmap, multiple targets<a class="anchor" href="#nmap-multiple-targets" aria-label="Link"></a></h3>
-<p>Recommend using targets.txt file, one IP per line</p>
-<h4 id="simple-port-scan-top-1000-many-targets">Simple port scan (top 1000), many targets:<a class="anchor" href="#simple-port-scan-top-1000-many-targets" aria-label="Link"></a></h4>
+<h2 id="accessing-files">Accessing Files<a class="anchor" href="#accessing-files" aria-label="Link"></a></h2>
+<h3 id="get-file">Get file<a class="anchor" href="#get-file" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -500,7 +500,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo nmap -sC -sV -iL targets.txt --min-rate <span style="color:#b48ead">2000</span></span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>get <span style="color:#5e81ac">{</span>file<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -516,8 +516,8 @@
     "
   >copy</button>
 </div>
-<h3 id="saving-output-to-file">Saving output to file<a class="anchor" href="#saving-output-to-file" aria-label="Link"></a></h3>
-<p>For a simple, readable file that you can easily <code>cat</code>:</p>
+<p>Downloads the selected file if perms are correct.</p>
+<h3 id="upload-file">Upload file<a class="anchor" href="#upload-file" aria-label="Link"></a></h3>
 <style>
   .code-wrapper {
     position: relative;
@@ -554,7 +554,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-oN results.nmap</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>put <span style="color:#5e81ac">{</span>file<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -570,7 +570,8 @@
     "
   >copy</button>
 </div>
-<p>For all file formats:</p>
+<p>Uploads the selected file if perms are correct.</p>
+<h2 id="using-smbmap">Using SMBMap<a class="anchor" href="#using-smbmap" aria-label="Link"></a></h2>
 <style>
   .code-wrapper {
     position: relative;
@@ -607,7 +608,7 @@
   }
 </style>
 
-<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-oA scans/&lt;scan-name&gt;</span></span></code></pre></div><button
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>smbmap -H <span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span> -u <span style="color:#a3be8c">&#39;guest&#39;</span> -p <span style="color:#a3be8c">&#39;&#39;</span> -R</span></span></code></pre></div><button
     type="button"
     class="copy-btn"
     aria-label="Copy code"
@@ -623,10 +624,119 @@
     "
   >copy</button>
 </div>
-<h3 id="extra-info">Extra info<a class="anchor" href="#extra-info" aria-label="Link"></a></h3>
+<p><code>-H</code> here is the host flag (right before IP) and <code>-R</code> is the recursive flag, meaning directories will be outputted recursively.</p>
+<h2 id="using-enum4linux-ng">Using enum4linux-ng<a class="anchor" href="#using-enum4linux-ng" aria-label="Link"></a></h2>
+<h3 id="basic-scan">Basic Scan<a class="anchor" href="#basic-scan" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>enum4linux-ng -A <span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
+<p><code>-A</code> here is &ldquo;all,&rdquo; meaning every of enum4linux&rsquo;s basic scans are run.</p>
+<h2 id="using-rpcclient">Using rpcclient<a class="anchor" href="#using-rpcclient" aria-label="Link"></a></h2>
+<h3 id="smb-scan">SMB Scan<a class="anchor" href="#smb-scan" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rpcclient -U <span style="color:#a3be8c">&#34;&#34;</span> $TARGET</span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
+<h2 id="extra-info">Extra info<a class="anchor" href="#extra-info" aria-label="Link"></a></h2>
 <ul>
-<li>Sometimes hosts appear down when they actually are not because firewalls are blocking ICMP traffic. Adding <code>-Pn</code> flag treats hosts as online</li>
-<li>The <code>-sU</code> flag can be used to perform UDP scans</li>
+<li></li>
 </ul>
 <hr>
 </article>
@@ -690,11 +800,33 @@
     <li><a href="#share-enumeration">Share Enumeration</a>
       <ul>
         <li><a href="#no-username">No username</a></li>
-        <li><a href="#nmap-multiple-targets">Nmap, multiple targets</a></li>
-        <li><a href="#saving-output-to-file">Saving output to file</a></li>
-        <li><a href="#extra-info">Extra info</a></li>
+        <li><a href="#with-username">With username</a></li>
       </ul>
     </li>
+    <li><a href="#connect-to-share">Connect to Share</a>
+      <ul>
+        <li><a href="#no-username-1">No username</a></li>
+        <li><a href="#with-username-1">With username</a></li>
+      </ul>
+    </li>
+    <li><a href="#accessing-files">Accessing Files</a>
+      <ul>
+        <li><a href="#get-file">Get file</a></li>
+        <li><a href="#upload-file">Upload file</a></li>
+      </ul>
+    </li>
+    <li><a href="#using-smbmap">Using SMBMap</a></li>
+    <li><a href="#using-enum4linux-ng">Using enum4linux-ng</a>
+      <ul>
+        <li><a href="#basic-scan">Basic Scan</a></li>
+      </ul>
+    </li>
+    <li><a href="#using-rpcclient">Using rpcclient</a>
+      <ul>
+        <li><a href="#smb-scan">SMB Scan</a></li>
+      </ul>
+    </li>
+    <li><a href="#extra-info">Extra info</a></li>
   </ul>
 </nav>
 

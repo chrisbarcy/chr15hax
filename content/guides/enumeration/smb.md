@@ -17,43 +17,66 @@ smbclient -N -L //{ip}
 ```
 The `-N` flag here suppresses the login prompt.
 
-#### Simple port scan (top 1000), one target:
+### With username
 ```bash
-sudo nmap -sC -sV $TARGET
+smbclient -U 'username' -L //{ip}
 ```
 
-#### Full port scan, one target:
-Find all open ports
+## Connect to Share
 
+### No username
 ```bash
-sudo nmap -p- --min-rate 2000 $TARGET
+smbclient -N -L //{ip}/{share}
+```
+The `-N` flag here suppresses the login prompt.
+
+### With username
+```bash
+smbclient -U 'username' -L //{ip}/{share}
 ```
 
-Then, service scan just the open ports:
+## Accessing Files
+
+### Get file
 
 ```bash
-sudo nmap -sC -sV -p <port1>,<port2>,<etc> $TARGET
+get {file}
+```
+Downloads the selected file if perms are correct.
+
+### Upload file
+
+```bash
+put {file}
+```
+Uploads the selected file if perms are correct.
+
+## Using SMBMap
+
+```bash
+smbmap -H {ip} -u 'guest' -p '' -R
 ```
 
-### Nmap, multiple targets
-Recommend using targets.txt file, one IP per line
+`-H` here is the host flag (right before IP) and `-R` is the recursive flag, meaning directories will be outputted recursively.
 
-#### Simple port scan (top 1000), many targets:
+## Using enum4linux-ng
+
+### Basic Scan
+
 ```bash
-sudo nmap -sC -sV -iL targets.txt --min-rate 2000
+enum4linux-ng -A {ip}
 ```
-### Saving output to file
-For a simple, readable file that you can easily `cat`:
+
+`-A` here is "all," meaning every of enum4linux's basic scans are run.
+
+## Using rpcclient
+
+### SMB Scan
+
 ```bash
--oN results.nmap
+rpcclient -U "" $TARGET
 ```
-For all file formats:
-```bash
--oA scans/<scan-name>
-``` 
 
-### Extra info
-- Sometimes hosts appear down when they actually are not because firewalls are blocking ICMP traffic. Adding ```-Pn``` flag treats hosts as online
-- The ```-sU``` flag can be used to perform UDP scans
-
+## Extra info
+- 
 ---
