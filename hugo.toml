@@ -8,8 +8,8 @@ theme = "shibui"
 
 [menu]
   [[menu.main]]
-    name = "Posts"
-    url = "/posts/"
+    name = "Guides"
+    url = "/guides/"
     weight = 1
   [[menu.main]]
     name = "About"
