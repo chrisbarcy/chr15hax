@@ -2,7 +2,7 @@
 date: '2026-11-13T08:03:27-08:00'
 draft: false
 title: 'FTP'
-weight: 2
+weight: 3
 ---
 
 # FTP

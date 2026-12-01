@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr"
+    data-theme="ayu-auto"
+    data-layout="centered">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  
+  <meta name="generator" content="Hugo 0.170.1">
+  <meta name="generator-theme" content="Book Theme: https://github.com/alex-shpak/hugo-book">
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Web Discovery with Gobuster Brute-force gobuster dir -u http://{ip}/ -w {wordlist} copy Locates directories on a web domain by brute-forcing requests using supplied wordlist.
+">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2e3440">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no"><meta property="og:url" content="http://localhost:1313/guides/enumeration/web/">
+	<meta property="og:site_name" content="chr15hax">
+	<meta property="og:title" content="Web">
+	<meta property="og:description" content="Web Discovery with Gobuster Brute-force gobuster dir -u http://{ip}/ -w {wordlist} copy Locates directories on a web domain by brute-forcing requests using supplied wordlist.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="guides">
+		<meta property="article:published_time" content="2026-11-13T08:03:27-08:00">
+		<meta property="article:modified_time" content="2026-11-13T08:03:27-08:00">
+
+
+	<meta itemprop="name" content="Web">
+	<meta itemprop="description" content="Web Discovery with Gobuster Brute-force gobuster dir -u http://{ip}/ -w {wordlist} copy Locates directories on a web domain by brute-forcing requests using supplied wordlist.">
+	<meta itemprop="datePublished" content="2026-11-13T08:03:27-08:00">
+	<meta itemprop="dateModified" content="2026-11-13T08:03:27-08:00">
+	<meta itemprop="wordCount" content="74">
+
+<title>Web • chr15hax</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="canonical" href="http://localhost:1313/guides/enumeration/web/">
+<link rel="stylesheet" href="/book.min.744580663b76732a2e0d75f87cbd539117d0ba6f0564f993fe275aa1967a6766.css" integrity="sha256-dEWAZjt2cyouDXX4fL1TkRfQum8FZPmT/idaoZZ6Z2Y=" crossorigin="anonymous">
+
+
+<script type="module" src="/en.search.min.cfdaf7ae1c99d459f1be7fe79d1b7987f26f2bb74a52f293503c6cca3f1d5c50.js" integrity="sha256-z9r3rhyZ1Fnxvn/nnRt5h/JvK7dKUvKTUDxsyj8dXFA=" crossorigin="anonymous"></script>
+  
+</head>
+
+<body dir="ltr" class="book-kind-page book-type-guides">
+  <div class="book-container flex">
+    
+<aside class="book-menu" aria-label="Menu">
+  <div class="book-menu-content">
+    
+  <nav>
+<div class="book-brand">
+  <a class="flex align-center" href="/"><span>chr15hax</span>
+  </a>
+</div>
+
+<div class="book-search hidden">
+  <input id="book-search-input" type="text" role="searchbox" enterkeyhint="search"
+    placeholder="Search"
+    aria-label="Search"
+    maxlength="64" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results" aria-live="polite"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a>
+      Enumeration</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/guides/enumeration/nmap/" class="">
+      Nmap</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/guides/enumeration/web/" class="active">
+      Web</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/guides/enumeration/ftp/" class="">
+      FTP</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/guides/enumeration/smb/" class="">
+      SMB</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a>
+      Access Attacks</a>
+  
+
+          
+  <ul>
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a>
+      Privilege Escalation</a>
+  
+
+          
+  <ul>
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+
+  </div>
+</aside>
+ 
+
+    <header class="book-header hidden">
+      
+  <div class="flex align-center justify-between gap">
+  <input type="checkbox" class="toggle" id="menu-control" />
+  <label for="menu-control" aria-label="Menu">
+    <svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#menu"></use></svg>
+  </label>
+
+  <div class="book-brand">
+  <a class="flex align-center" href="/"><span>chr15hax</span>
+  </a>
+</div>
+
+
+  
+  <input type="checkbox" class="toggle" id="toc-control" />
+  <label for="toc-control" aria-label="Table of Contents">
+    <svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#toc"></use></svg>
+  </label>
+  
+</div>
+
+ 
+    </header>
+
+    <main class="book-page">
+      
+      
+  
+
+      
+  <article class="markdown book-article"><h1 id="web">Web<a class="anchor" href="#web" aria-label="Link"></a></h1>
+<hr>
+<h2 id="discovery-with-gobuster">Discovery with Gobuster<a class="anchor" href="#discovery-with-gobuster" aria-label="Link"></a></h2>
+<h3 id="brute-force">Brute-force<a class="anchor" href="#brute-force" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gobuster dir -u http://<span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span>/ -w <span style="color:#5e81ac">{</span>wordlist<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
+<p>Locates directories on a web domain by brute-forcing requests using supplied wordlist.</p>
+<h3 id="dns">DNS<a class="anchor" href="#dns" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gobuster dir -u http://<span style="color:#5e81ac">{</span>ip<span style="color:#5e81ac">}</span>/ -w <span style="color:#5e81ac">{</span>wordlist<span style="color:#5e81ac">}</span></span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
+<p>Locates directories on a web domain by querying a DNS server; ie, host is unaffected.</p>
+<h3 id="vhost">Vhost<a class="anchor" href="#vhost" aria-label="Link"></a></h3>
+<style>
+  .code-wrapper {
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: #272822;
+    color: #a6a6a6;
+    border: 1px solid #444;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .code-wrapper:hover .copy-btn,
+  .copy-btn:focus {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: #f8f8f2;
+    border-color: #888;
+  }
+  .copy-btn.copied {
+    opacity: 1;
+    color: #a6e22e;
+    border-color: #a6e22e;
+  }
+</style>
+
+<div class="code-wrapper"><div class="highlight"><pre tabindex="0" style="color:#bbc3d4;background-color:#242933;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gobuster vhost -u http://<span style="color:#5e81ac">{</span>domain.ext<span style="color:#5e81ac">}</span>/ -w <span style="color:#5e81ac">{</span>wordlist<span style="color:#5e81ac">}</span> --append-domain</span></span></code></pre></div><button
+    type="button"
+    class="copy-btn"
+    aria-label="Copy code"
+    onclick="
+      const code = this.previousElementSibling.innerText.trim();
+      navigator.clipboard.writeText(code);
+      this.innerText = 'copied';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.innerText = 'copy';
+        this.classList.remove('copied');
+      }, 1500);
+    "
+  >copy</button>
+</div>
+<p>Discovers virtual hosts on supplied IP; ie, <code>help.test.com</code>, <code>admin.test.com</code>, <code>secret.test.com</code>, etc.</p>
+<hr>
+<h3 id="wordlists">Wordlists:<a class="anchor" href="#wordlists" aria-label="Link"></a></h3>
+<p>Fast:
+<code>/usr/share/seclists/Discovery/Web-Content/common.txt</code></p>
+<p>Thorough:
+<code>/usr/share/dirbuster/wordlists/directory-list-2.3-small.txt</code></p>
+<h2 id="extra-info">Extra info<a class="anchor" href="#extra-info" aria-label="Link"></a></h2>
+<ul>
+<li></li>
+</ul>
+<hr>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+<div>
+
+</div>
+
+<div>
+
+</div>
+
+</div>
+
+<div class="flex flex-wrap justify-between">
+    <span>
+    
+      <a href="/guides/enumeration/nmap/" class="flex align-center">
+        <svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#backward"></use></svg>
+        <span>Nmap</span>
+      </a>
+    
+    </span>
+    <span>
+    
+      <a href="/guides/enumeration/ftp/" class="flex align-center">
+        <span>FTP</span>
+        <svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#forward"></use></svg>
+      </a>
+    
+    </span>
+  </div>
+
+ 
+        
+  
+ 
+        
+        
+  
+ 
+        
+  
+    <script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script>
+  
+
+      </footer>
+
+      <label for="menu-control" class="hidden book-menu-overlay" aria-hidden="true"></label>
+    </main>
+
+    
+  
+  <aside class="book-toc" aria-label="Table of Contents">
+    <div class="book-toc-content">
+      
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#discovery-with-gobuster">Discovery with Gobuster</a>
+      <ul>
+        <li><a href="#brute-force">Brute-force</a></li>
+        <li><a href="#dns">DNS</a></li>
+        <li><a href="#vhost">Vhost</a></li>
+        <li><a href="#wordlists">Wordlists:</a></li>
+      </ul>
+    </li>
+    <li><a href="#extra-info">Extra info</a></li>
+  </ul>
+</nav>
+
+
+
+
+
+
+
+    </div>
+  </aside>
+  
+ 
+  </div>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
